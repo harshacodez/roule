@@ -1,0 +1,10 @@
+syntax = "proto3";
+
+package user;
+
+option go_package = "roule/pb";
+
+message User {
+    string uid = 1;
+    string name = 2;
+}

@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.webp binary
+*.png binary
+*.mp4 binary
+*.pb.go linguist-generated
+frontend/src/proto/generated.* linguist-generated

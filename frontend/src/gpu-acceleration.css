@@ -1,0 +1,292 @@
+/* Hardware Acceleration & Extreme Optimization Class */
+
+.force-gpu {
+  /* Promote to composite layer - with vendor prefixes for older browsers */
+  /* NOTE: Do NOT set transform here - it overrides inline transforms on positioned elements */
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  -webkit-perspective: 1000px;
+  perspective: 1000px;
+  will-change: transform, opacity;
+}
+
+/* Optimize specific active elements */
+.animate-fast {
+  will-change: transform;
+  -webkit-transform: translate3d(0, 0, 0);
+  transform: translate3d(0, 0, 0);
+}
+
+/* =============================================================================
+   PERFORMANCE TIER: LOW (Mobile, older devices)
+   ============================================================================= */
+body.low-perf ._space3d,
+body.perf-low ._space3d {
+  -webkit-transform-style: preserve-3d;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+body.low-perf ._space3d ._3dbox,
+body.perf-low ._space3d ._3dbox {
+  will-change: transform;
+}
+
+/* Reduce paint areas for cards */
+.store-card-optimized {
+  contain: content;
+}
+
+/* =============================================================================
+   PERFORMANCE TIER: MEDIUM
+   ============================================================================= */
+body.perf-medium .game-board-bg::before,
+body.perf-medium .game-board-bg::after {
+  opacity: 0.7; /* Reduce opacity of heavy gradients */
+}
+
+body.perf-medium .game-board-orbs .orb {
+  filter: blur(40px); /* Further reduce blur radius */
+}
+
+body.perf-medium .game-board-particles {
+  display: none; /* Hide particles on medium */
+}
+
+/* =============================================================================
+   PERFORMANCE TIER: LOW
+   ============================================================================= */
+body.perf-low .my-glass,
+body.low-perf .my-glass {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  background: rgba(15, 23, 42, 0.95) !important;
+}
+
+body.perf-low .game-board-bg::before,
+body.perf-low .game-board-bg::after,
+body.low-perf .game-board-bg::before,
+body.low-perf .game-board-bg::after {
+  display: none !important;
+}
+
+body.perf-low .game-board-orbs,
+body.perf-low .game-board-particles,
+body.perf-low .game-board-noise,
+body.low-perf .game-board-orbs,
+body.low-perf .game-board-particles,
+body.low-perf .game-board-noise {
+  display: none !important;
+}
+
+body.perf-low .game-board-bg,
+body.low-perf .game-board-bg {
+  background: linear-gradient(135deg, #1e293b 0%, #0f172a 50%, #1e1b4b 100%) !important;
+}
+
+/* Simplify shadows on low-perf */
+body.perf-low [class*="shadow-"],
+body.low-perf [class*="shadow-"] {
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3) !important;
+}
+
+/* Faster transitions for UI elements - DO NOT affect game pieces */
+body.perf-low .my-glass,
+body.perf-low .btn,
+body.perf-low .modal,
+body.low-perf .my-glass,
+body.low-perf .btn,
+body.low-perf .modal {
+  -webkit-transition-duration: 0.15s !important;
+  transition-duration: 0.15s !important;
+}
+
+/* =============================================================================
+   PERFORMANCE TIER: ULTRA-LOW (Very old devices, reduced motion preference)
+   ============================================================================= */
+/* Disable non-essential animations only */
+body.perf-ultra-low .game-board-particles,
+body.perf-ultra-low .game-board-orbs,
+body.perf-ultra-low .pulse-animation,
+body.perf-ultra-low .floating-animation {
+  -webkit-animation: none !important;
+  animation: none !important;
+}
+
+body.perf-ultra-low .my-glass {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  background: #0f172a !important;
+}
+
+body.perf-ultra-low .game-board-bg {
+  background: #0f172a !important;
+}
+
+body.perf-ultra-low .game-board-bg::before,
+body.perf-ultra-low .game-board-bg::after,
+body.perf-ultra-low .game-board-orbs,
+body.perf-ultra-low .game-board-particles,
+body.perf-ultra-low .game-board-noise {
+  display: none !important;
+}
+
+/* Remove shadows in ultra-low mode - only on non-game elements */
+body.perf-ultra-low .my-glass[class*="shadow-"],
+body.perf-ultra-low .card[class*="shadow-"] {
+  box-shadow: none !important;
+}
+
+/* Simplify game pieces - hide SVG patterns only, not the pieces themselves */
+body.perf-ultra-low .ludo-token svg pattern,
+body.perf-ultra-low .monopoly-piece svg pattern {
+  display: none;
+}
+
+/* =============================================================================
+   GAME PIECE ANIMATIONS (Moved from inline styles for performance)
+   ============================================================================= */
+
+/* Pawn Piece Animations - with vendor prefixes */
+@-webkit-keyframes comic-land {
+  0% { -webkit-transform: scale(1.1) translateY(-8px); transform: scale(1.1) translateY(-8px); }
+  60% { -webkit-transform: scale(0.95) translateY(3px); transform: scale(0.95) translateY(3px); }
+  100% { -webkit-transform: scale(1) translateY(0); transform: scale(1) translateY(0); }
+}
+@keyframes comic-land {
+  0% { -webkit-transform: scale(1.1) translateY(-8px); transform: scale(1.1) translateY(-8px); }
+  60% { -webkit-transform: scale(0.95) translateY(3px); transform: scale(0.95) translateY(3px); }
+  100% { -webkit-transform: scale(1) translateY(0); transform: scale(1) translateY(0); }
+}
+
+@-webkit-keyframes speed-line-flicker {
+  0%, 100% { opacity: 1; stroke-dashoffset: 0; }
+  50% { opacity: 0.6; stroke-dashoffset: 10; }
+}
+@keyframes speed-line-flicker {
+  0%, 100% { opacity: 1; stroke-dashoffset: 0; }
+  50% { opacity: 0.6; stroke-dashoffset: 10; }
+}
+
+/* Poker Token Animations - with vendor prefixes */
+@-webkit-keyframes token-hover-jitter {
+  0% { -webkit-transform: translateY(-4px) rotate(0deg); transform: translateY(-4px) rotate(0deg); }
+  25% { -webkit-transform: translateY(-4px) rotate(-1deg); transform: translateY(-4px) rotate(-1deg); }
+  75% { -webkit-transform: translateY(-4px) rotate(1deg); transform: translateY(-4px) rotate(1deg); }
+  100% { -webkit-transform: translateY(-4px) rotate(0deg); transform: translateY(-4px) rotate(0deg); }
+}
+@keyframes token-hover-jitter {
+  0% { -webkit-transform: translateY(-4px) rotate(0deg); transform: translateY(-4px) rotate(0deg); }
+  25% { -webkit-transform: translateY(-4px) rotate(-1deg); transform: translateY(-4px) rotate(-1deg); }
+  75% { -webkit-transform: translateY(-4px) rotate(1deg); transform: translateY(-4px) rotate(1deg); }
+  100% { -webkit-transform: translateY(-4px) rotate(0deg); transform: translateY(-4px) rotate(0deg); }
+}
+
+/* Dice static shadow (replaces expensive filter: drop-shadow) */
+.dice-static-shadow {
+  position: absolute;
+  bottom: -8px;
+  left: 50%;
+  -webkit-transform: translateX(-50%);
+  transform: translateX(-50%);
+  width: 70%;
+  height: 10px;
+  background: -webkit-radial-gradient(ellipse at center, rgba(0, 0, 0, 0.3) 0%, transparent 70%);
+  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.3) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* =============================================================================
+   CONTENT VISIBILITY FOR OFF-SCREEN OPTIMIZATION
+   ============================================================================= */
+.monopoly-row-cell,
+.ludo-path-segment {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 100px;
+}
+
+/* =============================================================================
+   LUDO TILE HIGHLIGHT ANIMATIONS
+   ============================================================================= */
+@-webkit-keyframes tileBreath {
+  0% { opacity: 0.45; }
+  100% { opacity: 0.95; }
+}
+@keyframes tileBreath {
+  0% { opacity: 0.45; }
+  100% { opacity: 0.95; }
+}
+
+@-webkit-keyframes tokenFocusRing {
+  0% { opacity: 0.5; -webkit-transform: translateX(-50%) scale(0.85); transform: translateX(-50%) scale(0.85); }
+  100% { opacity: 1; -webkit-transform: translateX(-50%) scale(1.1); transform: translateX(-50%) scale(1.1); }
+}
+@keyframes tokenFocusRing {
+  0% { opacity: 0.5; transform: translateX(-50%) scale(0.85); }
+  100% { opacity: 1; transform: translateX(-50%) scale(1.1); }
+}
+
+/* =============================================================================
+   TOKEN SELECTION DISCO HIGHLIGHT
+   ============================================================================= */
+@keyframes discoOrbit {
+  0%   { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes discoOrbitReverse {
+  0%   { transform: rotate(360deg); }
+  100% { transform: rotate(0deg); }
+}
+
+@keyframes discoSpotPulse {
+  0%, 100% { opacity: 0.4; transform: scale(0.9); }
+  50%      { opacity: 0.75; transform: scale(1.1); }
+}
+
+.disco-highlight {
+  position: absolute;
+  pointer-events: none;
+  overflow: visible;
+}
+
+/* Orbiting ring of dots */
+.disco-highlight__orbit {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  animation: discoOrbit 3s linear infinite;
+}
+
+.disco-highlight__orbit--reverse {
+  position: absolute;
+  inset: 8%;
+  border-radius: 50%;
+  animation: discoOrbitReverse 2.2s linear infinite;
+}
+
+.disco-highlight__orbit--slow {
+  position: absolute;
+  inset: -5%;
+  border-radius: 50%;
+  animation: discoOrbit 5s linear infinite;
+}
+
+/* Individual colored spot — soft and diffused */
+.disco-highlight__spot {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(4px);
+  animation: discoSpotPulse 2s ease-in-out infinite;
+}
+
+/* Subtle center glow */
+.disco-highlight__center-glow {
+  position: absolute;
+  inset: 15%;
+  border-radius: 50%;
+  opacity: 0.2;
+  filter: blur(8px);
+}
+

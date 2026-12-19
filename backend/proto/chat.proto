@@ -1,0 +1,11 @@
+syntax = "proto3";
+
+package chat;   
+
+option go_package = "roule/pb";
+
+message Chat {
+    string name = 1;
+    string message = 2;
+    string uid = 3;
+}

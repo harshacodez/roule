@@ -1,0 +1,80 @@
+/* Zdog dice — scoped; cube colors come from theme resolver (inline on canvas). */
+.zdog-dice-root {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  padding: 0;
+  margin: 0;
+  border: none;
+  background: transparent;
+  box-shadow: none;
+  outline: none;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.zdog-dice-root:disabled {
+  cursor: not-allowed;
+  opacity: 0.85;
+}
+
+.zdog-dice-root:not(:disabled) {
+  cursor: pointer;
+}
+
+.zdog-dice-root:focus-visible {
+  outline: 2px solid var(--ring, oklch(0.72 0.12 280));
+  outline-offset: 3px;
+  border-radius: 0.35rem;
+}
+
+.zdog-dice-canvas-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 0;
+  border-radius: 0.25rem;
+  max-width: 100%;
+  max-height: 100%;
+  /* Canvas already has internal padding via larger backing buffer; avoid clipping rounded stroke. */
+  overflow: visible;
+  box-shadow:
+    0 1px 2px oklch(0 0 0 / 12%),
+    inset 0 0 0 1px oklch(0 0 0 / 6%);
+}
+
+.zdog-dice-root.rolling .zdog-dice-canvas-wrap {
+  box-shadow:
+    0 0 0 1px oklch(0.72 0.12 280 / 25%),
+    0 2px 12px oklch(0.55 0.15 280 / 15%);
+}
+
+.zdog-dice-root > canvas,
+.zdog-dice-canvas-wrap > canvas {
+  display: block;
+  vertical-align: top;
+}
+
+/* Board-center / Monopoly: no faux “card” frame — removes visible square outline and inset padding look */
+.zdog-dice-root.zdog-dice-chromeless .zdog-dice-canvas-wrap {
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.zdog-dice-root.zdog-dice-chromeless.rolling .zdog-dice-canvas-wrap {
+  box-shadow: none;
+}
+
+.zdog-dice-root.zdog-dice-chromeless:focus-visible {
+  outline: none;
+}
+
+/* Ground the die slightly; stacked shadows read as contact + ambient */
+.zdog-dice-root.zdog-dice-chromeless .zdog-dice-canvas-wrap > canvas {
+  filter: drop-shadow(0 10px 14px rgba(0, 0, 0, 0.5)) drop-shadow(0 22px 28px rgba(0, 0, 0, 0.28));
+}
+
+.zdog-dice-root.zdog-dice-chromeless.rolling .zdog-dice-canvas-wrap > canvas {
+  filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.55)) drop-shadow(0 26px 34px rgba(0, 0, 0, 0.32));
+}

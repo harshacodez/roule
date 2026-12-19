@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 240" fill="none">
+  <rect width="400" height="240" rx="12" fill="url(#uno-crown-bg)"/>
+  <defs>
+    <linearGradient id="uno-crown-bg" x1="0" y1="0" x2="400" y2="240" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#2d3e50"/>
+      <stop offset="1" stop-color="#1e293b"/>
+    </linearGradient>
+    <linearGradient id="uno-crown-gold" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#fbbf24"/>
+      <stop offset="0.5" stop-color="#f59e0b"/>
+      <stop offset="1" stop-color="#d97706"/>
+    </linearGradient>
+  </defs>
+  <!-- Crown -->
+  <path d="M120 140 L140 100 L170 130 L200 90 L230 130 L260 100 L280 140 L280 160 L120 160 Z" fill="url(#uno-crown-gold)" stroke="#b45309" stroke-width="2"/>
+  <circle cx="140" cy="105" r="6" fill="#fef3c7"/>
+  <circle cx="200" cy="95" r="8" fill="#fef3c7"/>
+  <circle cx="260" cy="105" r="6" fill="#fef3c7"/>
+</svg>

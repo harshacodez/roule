@@ -1,0 +1,953 @@
+@import "tailwindcss";
+@plugin "tailwindcss-animate";
+@import "./gpu-acceleration.css";
+@import "./styles/monopoly-animations.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+  --radius: 0.45rem;
+  --background: oklch(0.141 0.005 285.823);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.21 0.006 285.885);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.21 0.006 285.885);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.645 0.246 16.439);
+  --primary-foreground: oklch(0.969 0.015 12.422);
+  --secondary: oklch(0.274 0.006 286.033);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.274 0.006 286.033);
+  --muted-foreground: oklch(0.705 0.015 286.067);
+  --accent: oklch(0.274 0.006 286.033);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.645 0.246 16.439);
+  --chart-1: oklch(0.488 0.243 264.376);
+  --chart-2: oklch(0.696 0.17 162.48);
+  --chart-3: oklch(0.769 0.188 70.08);
+  --chart-4: oklch(0.627 0.265 303.9);
+  --chart-5: oklch(0.645 0.246 16.439);
+  --sidebar: oklch(0.21 0.006 285.885);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.645 0.246 16.439);
+  --sidebar-primary-foreground: oklch(0.969 0.015 12.422);
+  --sidebar-accent: oklch(0.274 0.006 286.033);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.645 0.246 16.439);
+  --background-transparent: oklch(0.141 0.005 285.823 / 30%);
+}
+
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+* {
+  font-family: "Mozilla Text", sans-serif;
+}
+
+.barlow {
+  font-family: "Barlow Condensed", sans-serif;
+}
+
+.saira {
+  font-family: "Saira Extra Condensed", sans-serif;
+  font-weight: 500;
+}
+
+.bebas {
+  font-family: "Oswald", sans-serif;
+}
+
+._3dface--one {
+  display: none;
+}
+
+@keyframes dramatic-reveal {
+  0% {
+    opacity: 0;
+    transform: scale(0.5) translateY(20px);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  10%,
+  30%,
+  50%,
+  70%,
+  90% {
+    transform: translateX(-5px);
+  }
+  20%,
+  40%,
+  60%,
+  80% {
+    transform: translateX(5px);
+  }
+}
+
+.animate-reveal {
+  animation: dramatic-reveal 0.5s ease-out forwards;
+}
+
+.animate-shake {
+  animation: shake 0.5s ease-in-out forwards;
+}
+
+button {
+  cursor: pointer;
+}
+
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* Firefox */
+input[type="number"] {
+  -moz-appearance: textfield;
+}
+
+.bgio-client {
+  height: 100%;
+  width: 100%;
+}
+
+.my-glass {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-radius: 15px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+}
+
+.barriecito {
+  font-family: "Barriecito", system-ui;
+  font-weight: 400;
+  font-style: normal;
+}
+
+@keyframes pulse-glow {
+  0% {
+    transform: scale(1);
+    opacity: 0.5;
+  }
+  70% {
+    transform: scale(1.05);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 0;
+  }
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 0.6s ease-out;
+}
+
+/* Monopoly Card Purchase Animations */
+@keyframes coin-fly {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(0.5);
+  }
+  20% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.2);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(
+      calc(-50% + var(--fly-x, 0px)), 
+      calc(-50% + var(--fly-y, 0px))
+    ) scale(0.3) rotate(360deg);
+  }
+}
+
+@keyframes purchase-sparkle {
+  0% {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  30% {
+    opacity: 0.8;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.5);
+  }
+}
+
+.animate-coin-fly {
+  animation: coin-fly 0.6s ease-out forwards;
+}
+
+.animate-purchase-sparkle {
+  animation: purchase-sparkle 0.5s ease-out forwards;
+}
+
+@keyframes mortgage-appear {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 20px) scale(0.5);
+  }
+  50% {
+    opacity: 1;
+    transform: translate(-50%, -5px) scale(1.2);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+  }
+}
+
+.animate-mortgage-appear {
+  animation: mortgage-appear 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+/* High-end purchase ring animation */
+@keyframes purchase-ring {
+  0% {
+    opacity: 1;
+    transform: scale(0.8);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.5);
+  }
+}
+
+.animate-purchase-ring {
+  animation: purchase-ring 0.6s ease-out forwards;
+}
+
+/* Simple fade-out for low-end devices */
+@keyframes fade-out {
+  0% {
+    opacity: 0.5;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.ucard-container {
+  touch-action: none;
+}
+
+/* Unodeck page: cards move in a wave for video capture (stagger delay set on each .ucard-container) */
+@keyframes unodeck-card-wave {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  25% {
+    transform: translateY(-10px);
+  }
+  50% {
+    transform: translateY(0);
+  }
+  75% {
+    transform: translateY(-6px);
+  }
+}
+
+.unodeck-card-wave {
+  animation: unodeck-card-wave 2.5s ease-in-out infinite;
+}
+
+.ucard-mobile-transition {
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+  will-change: transform;
+}
+
+/* Selected state handled via inline styles for better performance composition */
+
+/* Amazing card animations for UNO game */
+@keyframes cardFloat {
+  0% {
+    transform: translateY(0px) scale(1);
+    filter: brightness(1);
+  }
+  100% {
+    transform: translateY(-1px) scale(1.02);
+    filter: brightness(1.1);
+  }
+}
+
+@keyframes cardShimmer {
+  0% {
+    box-shadow: 0 0 5px rgba(255, 255, 255, 0.1);
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.3),
+      0 0 30px rgba(255, 255, 255, 0.1);
+  }
+  100% {
+    box-shadow: 0 0 5px rgba(255, 255, 255, 0.1);
+  }
+}
+
+/*
+ * Fallback metrics before/without JS — live size comes from MonopolyBoard `boardSurfaceStyle`
+ * (boardSizePx state, updated only by ResizeObserver) so dice/turn re-renders don’t reset layout.
+ */
+.monopoly-board {
+  --board-size: 432px;
+  --card-width: calc(var(--board-size) / 11);
+  --card-height: calc(var(--board-size) * 0.15);
+}
+
+/*
+ * Use inline-size only: @container rules below only query width (max-width).
+ * `container-type: size` adds block-axis containment and has caused content to
+ * disappear/reappear while scrolling the game page (Chrome/Safari paint bugs).
+ */
+.monopoly-board-container {
+  container-type: inline-size;
+  container-name: monopoly-board;
+}
+
+.grid-board > * {
+  min-width: 0;
+  min-height: 0;
+}
+
+/*
+ * Corner cells: on a square 1fr / 7fr / 1fr grid they are already square — avoid aspect-ratio here
+ * because it can fight grid sizing when the center cell’s intrinsic height changes (dice / actions),
+ * which used to reflow rows and make the GO corner flicker.
+ */
+.corner-cell {
+  isolation: isolate;
+}
+
+/* Board creator: jail corner must fill its cell so it never overlaps the top row */
+.creator-jail-cell .corner-card-tr {
+  width: 100% !important;
+  height: 100% !important;
+  left: 0 !important;
+  right: 0 !important;
+  top: 0 !important;
+}
+
+/* Responsive text scaling (scoped to monopoly board query container) */
+@container monopoly-board (max-width: 600px) {
+  .monopoly-board {
+    font-size: 0.75rem;
+  }
+}
+
+@container monopoly-board (max-width: 400px) {
+  .monopoly-board {
+    font-size: 0.65rem;
+  }
+}
+
+@font-face {
+  font-family: "Super Squad";
+  src: url("/Super Squad.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+}
+
+.super-squad {
+  font-family: "Super Squad", system-ui;
+}
+
+.dark {
+  --sidebar: hsl(240 5.9% 10%);
+  --sidebar-foreground: hsl(240 4.8% 95.9%);
+  --sidebar-primary: hsl(224.3 76.3% 48%);
+  --sidebar-primary-foreground: hsl(0 0% 100%);
+  --sidebar-accent: hsl(240 3.7% 15.9%);
+  --sidebar-accent-foreground: hsl(240 4.8% 95.9%);
+  --sidebar-border: hsl(240 3.7% 15.9%);
+  --sidebar-ring: hsl(217.2 91.2% 59.8%);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   GAME BOARD BACKGROUND - Balanced Ambient Glow
+   ═══════════════════════════════════════════════════════════════ */
+
+.game-board-bg {
+  position: relative;
+  overflow: hidden;
+  background: oklch(0.10 0.015 285);
+}
+
+/* Profile page must scroll: override .game-board-bg overflow so content is not clipped */
+.profile-page.game-board-bg {
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+}
+
+/* Uno game: section is viewport-height capped — scroll here so multi-row hands + buttons stay reachable */
+.uno-game.game-board-bg {
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: contain;
+  scrollbar-gutter: stable;
+}
+
+/*
+ * Mobile Tycoon/Ludo: the <section> does NOT scroll — `game-board-scroll-inner` does.
+ * Keeps `position:fixed` decorative layers (.game-board-gradient, orbs, …) composited against
+ * a non-scrolling ancestor so tiles/UI don’t vanish during scroll (Chrome/Safari bug).
+ */
+.game-board-scroll-mobile.game-board-bg {
+  overflow: hidden !important;
+}
+
+.game-board-scroll-inner {
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: contain;
+}
+
+/* Base gradient layer */
+.game-board-gradient {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background: 
+    /* CENTER glow */
+    radial-gradient(
+      ellipse 60% 50% at 50% 50%,
+      oklch(0.5 0.08 16 / 8%) 0%,
+      transparent 70%
+    ),
+    /* Primary accent glow - bottom left */
+    radial-gradient(
+      ellipse 70% 60% at 5% 95%,
+      oklch(0.645 0.18 16.439 / 14%) 0%,
+      oklch(0.5 0.12 20 / 6%) 50%,
+      transparent 80%
+    ),
+    /* Purple glow - top right */
+    radial-gradient(
+      ellipse 65% 55% at 95% 5%,
+      oklch(0.45 0.15 300 / 12%) 0%,
+      oklch(0.35 0.1 290 / 5%) 50%,
+      transparent 80%
+    ),
+    /* Teal accent - center right */
+    radial-gradient(
+      ellipse 50% 45% at 85% 50%,
+      oklch(0.5 0.1 200 / 8%) 0%,
+      transparent 70%
+    ),
+    /* Warm accent - center left */
+    radial-gradient(
+      ellipse 45% 40% at 15% 50%,
+      oklch(0.55 0.1 50 / 6%) 0%,
+      transparent 70%
+    ),
+    /* Soft vignette */
+    radial-gradient(
+      ellipse 110% 100% at 50% 50%,
+      transparent 50%,
+      oklch(0.06 0.02 285 / 35%) 100%
+    );
+  pointer-events: none;
+}
+
+/* Subtle animated glow - centered */
+.game-board-glow {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background: 
+    radial-gradient(
+      ellipse 70% 60% at 50% 50%,
+      oklch(0.5 0.1 280 / 6%) 0%,
+      transparent 70%
+    );
+  animation: pulseGlow 12s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* Grid pattern - across entire screen */
+.game-board-grid {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  opacity: 0.035;
+  background-image: 
+    linear-gradient(oklch(1 0 0 / 30%) 1px, transparent 1px),
+    linear-gradient(90deg, oklch(1 0 0 / 30%) 1px, transparent 1px);
+  background-size: 50px 50px;
+  pointer-events: none;
+}
+
+/* Floating orbs/clouds - spread across entire screen */
+.game-board-orbs {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.game-board-orbs .orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(60px); /* Reduced blur radius for performance */
+  will-change: transform;
+  backface-visibility: hidden;
+  transform: translateZ(0);
+}
+
+/* Corner orbs */
+.game-board-orbs .orb:nth-child(1) {
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, oklch(0.645 0.18 16.439 / 10%) 0%, transparent 70%);
+  left: -5%;
+  bottom: -10%;
+  animation: driftCloud1 60s ease-in-out infinite;
+}
+
+.game-board-orbs .orb:nth-child(2) {
+  width: 450px;
+  height: 450px;
+  background: radial-gradient(circle, oklch(0.45 0.15 300 / 9%) 0%, transparent 70%);
+  right: -5%;
+  top: -8%;
+  animation: driftCloud2 70s ease-in-out infinite;
+}
+
+/* CENTER orbs */
+.game-board-orbs .orb:nth-child(3) {
+  width: 550px;
+  height: 550px;
+  background: radial-gradient(circle, oklch(0.5 0.1 280 / 6%) 0%, transparent 70%);
+  left: 30%;
+  top: 25%;
+  animation: driftCloud3 80s ease-in-out infinite;
+}
+
+.game-board-orbs .orb:nth-child(4) {
+  width: 450px;
+  height: 450px;
+  background: radial-gradient(circle, oklch(0.55 0.12 16 / 5%) 0%, transparent 70%);
+  left: 45%;
+  top: 40%;
+  animation: driftCloud4 65s ease-in-out infinite;
+}
+
+.game-board-orbs .orb:nth-child(5) {
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, oklch(0.5 0.1 200 / 6%) 0%, transparent 70%);
+  right: 25%;
+  bottom: 20%;
+  animation: driftCloud5 75s ease-in-out infinite;
+}
+
+.game-board-orbs .orb:nth-child(6) {
+  width: 420px;
+  height: 420px;
+  background: radial-gradient(circle, oklch(0.45 0.1 320 / 5%) 0%, transparent 70%);
+  left: 20%;
+  bottom: 30%;
+  animation: driftCloud6 85s ease-in-out infinite;
+}
+
+/* Particles - stars with gentle drift */
+.game-board-particles {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.game-board-particles .particle {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  background: oklch(1 0 0 / 40%);
+  border-radius: 50%;
+  box-shadow: 0 0 4px 1px oklch(1 0 0 / 18%);
+  will-change: transform, opacity;
+}
+
+/* Stars with different drift animations */
+.game-board-particles .particle:nth-child(1) { left: 5%; top: 12%; animation: starDrift1 12s ease-in-out infinite; }
+.game-board-particles .particle:nth-child(2) { left: 95%; top: 85%; animation: starDrift2 14s ease-in-out infinite; animation-delay: -2s; }
+.game-board-particles .particle:nth-child(3) { left: 8%; top: 70%; animation: starDrift3 10s ease-in-out infinite; animation-delay: -4s; }
+.game-board-particles .particle:nth-child(4) { left: 92%; top: 18%; animation: starDrift1 13s ease-in-out infinite; animation-delay: -6s; }
+/* CENTER stars */
+.game-board-particles .particle:nth-child(5) { left: 35%; top: 25%; animation: starDrift2 11s ease-in-out infinite; animation-delay: -1s; }
+.game-board-particles .particle:nth-child(6) { left: 65%; top: 30%; animation: starDrift3 15s ease-in-out infinite; animation-delay: -3s; }
+.game-board-particles .particle:nth-child(7) { left: 45%; top: 55%; animation: starDrift1 12s ease-in-out infinite; animation-delay: -5s; }
+.game-board-particles .particle:nth-child(8) { left: 55%; top: 70%; animation: starDrift2 14s ease-in-out infinite; animation-delay: -7s; }
+.game-board-particles .particle:nth-child(9) { left: 30%; top: 45%; animation: starDrift3 10s ease-in-out infinite; animation-delay: -2.5s; }
+.game-board-particles .particle:nth-child(10) { left: 70%; top: 50%; animation: starDrift1 13s ease-in-out infinite; animation-delay: -4.5s; }
+.game-board-particles .particle:nth-child(11) { left: 50%; top: 35%; animation: starDrift2 11s ease-in-out infinite; animation-delay: -6.5s; }
+.game-board-particles .particle:nth-child(12) { left: 40%; top: 80%; animation: starDrift3 15s ease-in-out infinite; animation-delay: -0.5s; }
+/* More spread */
+.game-board-particles .particle:nth-child(13) { left: 20%; top: 35%; animation: starDrift1 12s ease-in-out infinite; animation-delay: -1.5s; }
+.game-board-particles .particle:nth-child(14) { left: 80%; top: 60%; animation: starDrift2 14s ease-in-out infinite; animation-delay: -3.5s; }
+.game-board-particles .particle:nth-child(15) { left: 25%; top: 65%; animation: starDrift3 10s ease-in-out infinite; animation-delay: -5.5s; }
+.game-board-particles .particle:nth-child(16) { left: 75%; top: 40%; animation: starDrift1 13s ease-in-out infinite; animation-delay: -7.5s; }
+.game-board-particles .particle:nth-child(17) { left: 60%; top: 15%; animation: starDrift2 11s ease-in-out infinite; animation-delay: -2.2s; }
+.game-board-particles .particle:nth-child(18) { left: 38%; top: 90%; animation: starDrift3 15s ease-in-out infinite; animation-delay: -4.2s; }
+.game-board-particles .particle:nth-child(19) { left: 52%; top: 8%; animation: starDrift1 12s ease-in-out infinite; animation-delay: -6.2s; }
+.game-board-particles .particle:nth-child(20) { left: 68%; top: 88%; animation: starDrift2 14s ease-in-out infinite; animation-delay: -0.8s; }
+
+/* Cloud drift animations - slow and organic */
+@keyframes driftCloud1 {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+    opacity: 1;
+  }
+  25% {
+    transform: translate(30px, -20px) scale(1.02);
+    opacity: 0.8;
+  }
+  50% {
+    transform: translate(15px, 25px) scale(0.98);
+    opacity: 0.9;
+  }
+  75% {
+    transform: translate(-20px, 10px) scale(1.01);
+    opacity: 0.85;
+  }
+}
+
+@keyframes driftCloud2 {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+    opacity: 1;
+  }
+  33% {
+    transform: translate(-25px, 15px) scale(1.03);
+    opacity: 0.85;
+  }
+  66% {
+    transform: translate(20px, -25px) scale(0.97);
+    opacity: 0.9;
+  }
+}
+
+@keyframes driftCloud3 {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+    opacity: 0.9;
+  }
+  20% {
+    transform: translate(40px, 10px) scale(1.01);
+    opacity: 1;
+  }
+  40% {
+    transform: translate(20px, -30px) scale(0.99);
+    opacity: 0.8;
+  }
+  60% {
+    transform: translate(-15px, -15px) scale(1.02);
+    opacity: 0.95;
+  }
+  80% {
+    transform: translate(-30px, 20px) scale(0.98);
+    opacity: 0.85;
+  }
+}
+
+@keyframes driftCloud4 {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+    opacity: 0.85;
+  }
+  50% {
+    transform: translate(-35px, -20px) scale(1.04);
+    opacity: 1;
+  }
+}
+
+@keyframes driftCloud5 {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+    opacity: 1;
+  }
+  30% {
+    transform: translate(25px, 30px) scale(0.96);
+    opacity: 0.8;
+  }
+  70% {
+    transform: translate(-20px, -15px) scale(1.03);
+    opacity: 0.9;
+  }
+}
+
+@keyframes driftCloud6 {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+    opacity: 0.9;
+  }
+  40% {
+    transform: translate(15px, -35px) scale(1.02);
+    opacity: 1;
+  }
+  80% {
+    transform: translate(-25px, 15px) scale(0.98);
+    opacity: 0.8;
+  }
+}
+
+/* Star drift animations - gentle floating */
+@keyframes starDrift1 {
+  0%, 100% {
+    transform: translate(0, 0);
+    opacity: 0.3;
+  }
+  25% {
+    transform: translate(3px, -2px);
+    opacity: 0.7;
+  }
+  50% {
+    transform: translate(-2px, 3px);
+    opacity: 0.4;
+  }
+  75% {
+    transform: translate(2px, 1px);
+    opacity: 0.8;
+  }
+}
+
+@keyframes starDrift2 {
+  0%, 100% {
+    transform: translate(0, 0);
+    opacity: 0.4;
+  }
+  33% {
+    transform: translate(-3px, 2px);
+    opacity: 0.8;
+  }
+  66% {
+    transform: translate(2px, -3px);
+    opacity: 0.3;
+  }
+}
+
+@keyframes starDrift3 {
+  0%, 100% {
+    transform: translate(0, 0);
+    opacity: 0.5;
+  }
+  50% {
+    transform: translate(4px, 2px);
+    opacity: 0.2;
+  }
+}
+
+@keyframes pulseGlow {
+  0%, 100% {
+    opacity: 0.4;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+/* Noise texture */
+.game-board-noise {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+  pointer-events: none;
+}
+
+.hidden-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.hidden-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Touch-friendly scroll inside modals/popovers (fixes mobile scroll in chat emoji/GIF) */
+.touch-scroll-y {
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
+  overscroll-behavior-y: contain;
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 10px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: var(--muted-foreground);
+  border-radius: 5px;
+  border: 2px solid var(--background);
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: var(--primary);
+}
+
+
+/* =========================================
+   PERFORMANCE OPTIMIZATIONS (LOW SPEC)
+   ========================================= */
+
+body.low-perf .my-glass {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  background: rgba(40, 40, 45, 0.95) !important;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06) !important;
+}
+
+body.low-perf .game-board-gradient,
+body.low-perf .game-board-glow,
+body.low-perf .game-board-orbs,
+body.low-perf .game-board-particles,
+body.low-perf .game-board-noise {
+  display: none !important;
+}
+
+/* Fallback background for low-perf mode */
+body.low-perf .game-board-bg {
+  background: radial-gradient(circle at center, #2e1065 0%, #020617 100%);
+}
+
+/* Profile page: ensure orb-like gradient is visible when orbs are disabled (low/ultra-low perf) */
+body.low-perf .profile-page.game-board-bg,
+body.perf-low .profile-page.game-board-bg,
+body.perf-ultra-low .profile-page.game-board-bg {
+  background:
+    radial-gradient(ellipse 80% 70% at 50% 30%, oklch(0.35 0.12 300 / 25%) 0%, transparent 50%),
+    radial-gradient(ellipse 70% 60% at 20% 80%, oklch(0.5 0.15 16 / 20%) 0%, transparent 50%),
+    radial-gradient(ellipse 60% 50% at 80% 60%, oklch(0.45 0.1 200 / 15%) 0%, transparent 50%),
+    oklch(0.10 0.015 285)
+    !important;
+}
+
+.hardware-accelerated {
+  will-change: transform, opacity;
+  transform: translateZ(0);
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+
+/* Games home: subtle sheen on streak / My boards Keen slider frame */
+@keyframes home-spotlight-sheen {
+  0% {
+    transform: translateX(-120%) skewX(-12deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.45;
+  }
+  28% {
+    transform: translateX(120%) skewX(-12deg);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(120%) skewX(-12deg);
+    opacity: 0;
+  }
+}
+
+.home-spotlight-frame::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(
+    105deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.04) 45%,
+    rgba(244, 63, 94, 0.07) 50%,
+    rgba(255, 255, 255, 0.04) 55%,
+    transparent 100%
+  );
+  width: 55%;
+  animation: home-spotlight-sheen 7s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-spotlight-frame::after {
+    animation: none;
+    opacity: 0;
+  }
+}
+
+body.low-perf .home-spotlight-frame::after {
+  animation: none;
+  opacity: 0;
+}

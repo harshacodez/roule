@@ -1,0 +1,645 @@
+/* ====================================
+   Monopoly Animation Keyframes
+   Static CSS file to avoid inline <style> injection/removal
+   which causes browser-wide style recalculation on mount/unmount.
+   ==================================== */
+
+/* --- AUCTION ANIMATIONS --- */
+@keyframes splinter-fly {
+  0% { transform: translate(0, 0) rotate(0deg) scale(1); opacity: 1; }
+  30% { transform: translate(calc(var(--x-end) * 0.6), calc(var(--y-end) * 0.8)) rotate(calc(var(--rot-end) * 0.4)) scale(1); opacity: 1; }
+  100% { transform: translate(var(--x-end), calc(var(--y-end) + 200px)) rotate(var(--rot-end)) scale(0.3); opacity: 0; }
+}
+.animate-splinter-fly { animation: splinter-fly 0.9s cubic-bezier(0.15, 0.8, 0.35, 1) forwards; }
+
+@keyframes impact-flash {
+  0% { transform: translate(-50%, -50%) scale(0.5); opacity: 1; }
+  30% { transform: translate(-50%, -50%) scale(2); opacity: 0.9; }
+  100% { transform: translate(-50%, -50%) scale(4); opacity: 0; }
+}
+.animate-impact-flash { animation: impact-flash 0.25s ease-out forwards; }
+
+@keyframes shockwave {
+  0% { transform: translateX(-50%) scaleX(0.3) scaleY(0.8); opacity: 0.7; }
+  100% { transform: translateX(-50%) scaleX(5) scaleY(0.3); opacity: 0; }
+}
+.animate-shockwave { animation: shockwave 0.4s ease-out forwards; }
+
+@keyframes heavy-stop {
+  0% { transform: rotate(0deg); }
+  30% { transform: rotate(-3deg); }
+  60% { transform: rotate(1deg); }
+  100% { transform: rotate(0deg); }
+}
+.animate-heavy-stop { animation: heavy-stop 0.35s cubic-bezier(0.1, 0.9, 0.2, 1) forwards; }
+
+@keyframes stamp-slam {
+  0% { opacity: 0; transform: scale(3) rotate(-15deg) translateY(-100px); }
+  50% { opacity: 1; transform: scale(0.9) rotate(-6deg) translateY(10px); }
+  70% { transform: scale(1.05) rotate(-6deg) translateY(-3px); }
+  100% { transform: scale(1) rotate(-6deg) translateY(0); }
+}
+.animate-stamp-slam { animation: stamp-slam 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+@keyframes shake-violent {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  10% { transform: translate(-6px, -12px) rotate(-0.5deg); }
+  20% { transform: translate(8px, 6px) rotate(0.5deg); }
+  30% { transform: translate(-4px, -8px) rotate(-0.3deg); }
+  40% { transform: translate(6px, 4px) rotate(0.3deg); }
+  50% { transform: translate(-3px, -4px) rotate(-0.2deg); }
+  60% { transform: translate(2px, 3px) rotate(0.1deg); }
+  70% { transform: translate(-2px, -2px) rotate(0deg); }
+  80% { transform: translate(1px, 1px) rotate(0deg); }
+}
+.animate-shake-violent { animation: shake-violent 0.3s ease-in-out both; }
+
+@keyframes pulse-slow {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+.animate-pulse-slow { animation: pulse-slow 1.5s ease-in-out infinite; }
+
+
+/* --- JAIL INDICATOR ANIMATIONS --- */
+@keyframes jb-drop {
+  0% { transform: translateY(-120%) rotate(-2deg); }
+  60% { transform: translateY(4%) rotate(1deg); }
+  80% { transform: translateY(-2%) rotate(-0.5deg); }
+  100% { transform: translateY(0) rotate(0deg); }
+}
+
+@keyframes jb-slam {
+  0%, 100% { transform: translate3d(0,0,0) rotate(0deg); }
+  10% { transform: translate3d(-8px,-4px,0) rotate(-1deg); }
+  20% { transform: translate3d(10px,3px,0) rotate(1deg); }
+  30% { transform: translate3d(-6px,-5px,0) rotate(-0.5deg); }
+  40% { transform: translate3d(8px,2px,0) rotate(0.5deg); }
+  50% { transform: translate3d(-4px,-3px,0) rotate(-0.3deg); }
+  60% { transform: translate3d(4px,2px,0) rotate(0.3deg); }
+  70% { transform: translate3d(-2px,-1px,0) rotate(0deg); }
+  80% { transform: translate3d(2px,1px,0) rotate(0deg); }
+}
+
+@keyframes jb-stamp {
+  0% { transform: translate(-50%,-50%) scale(4) rotate(-25deg); opacity: 0; filter: blur(4px); }
+  40% { transform: translate(-50%,-50%) scale(0.85) rotate(-8deg); opacity: 1; filter: blur(0); }
+  55% { transform: translate(-50%,-50%) scale(1.15) rotate(-12deg); opacity: 1; }
+  70% { transform: translate(-50%,-50%) scale(0.95) rotate(-10deg); opacity: 1; }
+  85% { transform: translate(-50%,-50%) scale(1.05) rotate(-10deg); opacity: 1; }
+  100% { transform: translate(-50%,-50%) scale(1) rotate(-10deg); opacity: 1; }
+}
+
+@keyframes jb-spark {
+  0% { transform: translate(0,0) scale(1); opacity: 1; }
+  100% { transform: translate(var(--tx), var(--ty)) scale(0); opacity: 0; }
+}
+
+@keyframes jb-lock-slam {
+  0% { transform: translateY(-60px) scale(1.3) rotate(-15deg); opacity: 0; }
+  50% { transform: translateY(8px) scale(0.9) rotate(5deg); opacity: 1; }
+  70% { transform: translateY(-4px) scale(1.05) rotate(-2deg); opacity: 1; }
+  85% { transform: translateY(2px) scale(0.98) rotate(1deg); opacity: 1; }
+  100% { transform: translateY(0) scale(1) rotate(0deg); opacity: 1; }
+}
+
+@keyframes jb-flash-burst {
+  0% { transform: translate(-50%,-50%) scale(0.3); opacity: 1; }
+  50% { transform: translate(-50%,-50%) scale(2); opacity: 0.8; }
+  100% { transform: translate(-50%,-50%) scale(4); opacity: 0; }
+}
+
+@keyframes jb-fade-in {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+@keyframes jb-name-bounce {
+  0% { transform: translateX(-50%) translateY(30px) scale(0.5); opacity: 0; }
+  60% { transform: translateX(-50%) translateY(-5px) scale(1.1); opacity: 1; }
+  80% { transform: translateX(-50%) translateY(3px) scale(0.95); opacity: 1; }
+  100% { transform: translateX(-50%) translateY(0) scale(1); opacity: 1; }
+}
+
+@keyframes jb-pulse-red {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 0.6; }
+}
+
+@keyframes jb-siren {
+  0%, 100% { opacity: 0.1; transform: scaleX(1); }
+  50% { opacity: 0.4; transform: scaleX(1.02); }
+}
+
+@keyframes jb-prisoner-appear {
+  0% { transform: translateX(-50%) scale(0) rotate(-20deg); opacity: 0; }
+  50% { transform: translateX(-50%) scale(1.1) rotate(5deg); opacity: 1; }
+  70% { transform: translateX(-50%) scale(0.95) rotate(-2deg); opacity: 1; }
+  100% { transform: translateX(-50%) scale(1) rotate(0deg); opacity: 1; }
+}
+
+@keyframes jb-sob {
+  0%, 100% { transform: translateY(0) scaleY(1); }
+  25% { transform: translateY(-2px) scaleY(0.95); }
+  50% { transform: translateY(1px) scaleY(1.02); }
+  75% { transform: translateY(-1px) scaleY(0.98); }
+}
+
+@keyframes jb-tear-fall {
+  0% { transform: translateY(0) scale(1); opacity: 0.9; }
+  100% { transform: translateY(40px) scale(0.3); opacity: 0; }
+}
+
+@keyframes jb-eye-blink {
+  0%, 45%, 55%, 100% { transform: scaleY(1); }
+  50% { transform: scaleY(0.1); }
+}
+
+.jb-gpu { will-change: transform, opacity; backface-visibility: hidden; }
+
+/* --- SPACE THEME (Monopoly) --- */
+@keyframes space-star-twinkle {
+  0%, 100% { opacity: 0.6; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.2); }
+}
+.animate-space-star-twinkle { animation: space-star-twinkle 2.5s ease-in-out infinite; }
+.animate-space-star-twinkle-delay-1 { animation: space-star-twinkle 2.5s ease-in-out infinite; animation-delay: 0.5s; }
+.animate-space-star-twinkle-delay-2 { animation: space-star-twinkle 2.5s ease-in-out infinite; animation-delay: 1s; }
+.animate-space-star-twinkle-delay-3 { animation: space-star-twinkle 2.5s ease-in-out infinite; animation-delay: 1.5s; }
+
+/* Planetary orbit — parent rotates, child is offset so it traces a circle */
+@keyframes space-orbit-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+@keyframes space-orbit-medium {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+@keyframes space-orbit-fast {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+.animate-space-orbit-slow { animation: space-orbit-slow 35s linear infinite; will-change: transform; }
+.animate-space-orbit-medium { animation: space-orbit-medium 22s linear infinite; will-change: transform; }
+.animate-space-orbit-fast { animation: space-orbit-fast 14s linear infinite; will-change: transform; }
+.animate-space-orbit-reverse { animation: space-orbit-slow 40s linear infinite reverse; will-change: transform; }
+
+/* Planet spin (subtle surface rotation) */
+@keyframes space-planet-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+.animate-space-planet-spin { animation: space-planet-spin 50s linear infinite; will-change: transform; }
+
+/* Nebula drift — gentle movement */
+@keyframes space-nebula-drift {
+  0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.7; }
+  33% { transform: translate(2%, -1%) scale(1.02); opacity: 0.75; }
+  66% { transform: translate(-1%, 2%) scale(0.98); opacity: 0.72; }
+}
+.animate-space-nebula-drift { animation: space-nebula-drift 16s ease-in-out infinite; will-change: transform; }
+
+/* Shooting star — streak across and fade (long cycle so it's occasional) */
+@keyframes space-shooting-star {
+  0%, 6% { transform: translate(-150%, -50%) scaleX(1); opacity: 0; }
+  8% { opacity: 0.9; }
+  25% { transform: translate(50%, 20%) scaleX(0.3); opacity: 0.3; }
+  28% { opacity: 0; }
+  30%, 100% { transform: translate(150%, 80%) scaleX(0.1); opacity: 0; }
+}
+.animate-space-shooting-star { animation: space-shooting-star 28s ease-in-out infinite; will-change: transform, opacity; }
+.animate-space-shooting-star-2 { animation: space-shooting-star 28s ease-in-out infinite; animation-delay: 14s; will-change: transform, opacity; }
+.animate-space-shooting-star-3 { animation: space-shooting-star 28s ease-in-out infinite; animation-delay: 7s; will-change: transform, opacity; }
+.animate-space-shooting-star-4 { animation: space-shooting-star 28s ease-in-out infinite; animation-delay: 21s; will-change: transform, opacity; }
+
+/* Moon glow pulse */
+@keyframes space-moon-pulse {
+  0%, 100% { opacity: 0.85; transform: scale(1); filter: brightness(1); }
+  50% { opacity: 1; transform: scale(1.05); filter: brightness(1.15); }
+}
+.animate-space-moon-pulse { animation: space-moon-pulse 3s ease-in-out infinite; will-change: transform, opacity, filter; }
+
+/* Orbit ring — visible path that rotates with planets */
+@keyframes space-orbit-ring {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+.animate-space-orbit-ring-slow { animation: space-orbit-ring 35s linear infinite; will-change: transform; }
+.animate-space-orbit-ring-medium { animation: space-orbit-ring 22s linear infinite; will-change: transform; }
+.animate-space-orbit-ring-reverse { animation: space-orbit-ring 40s linear infinite reverse; will-change: transform; }
+
+/* Aurora — flowing ribbon of light */
+@keyframes space-aurora {
+  0%, 100% { opacity: 0.4; transform: translateX(-10%) translateY(0) scaleY(1); }
+  25% { opacity: 0.7; transform: translateX(5%) translateY(-2%) scaleY(1.1); }
+  50% { opacity: 0.5; transform: translateX(10%) translateY(1%) scaleY(0.95); }
+  75% { opacity: 0.65; transform: translateX(-5%) translateY(2%) scaleY(1.05); }
+}
+.animate-space-aurora { animation: space-aurora 12s ease-in-out infinite; will-change: transform, opacity; }
+.animate-space-aurora-2 { animation: space-aurora 14s ease-in-out infinite; animation-delay: -4s; will-change: transform, opacity; }
+.animate-space-aurora-3 { animation: space-aurora 10s ease-in-out infinite; animation-delay: -7s; will-change: transform, opacity; }
+
+/* Floating space particles */
+@keyframes space-particle-float {
+  0% { transform: translate(0, 0) scale(1); opacity: 0.6; }
+  100% { transform: translate(var(--dx), var(--dy)) scale(0.8); opacity: 0.9; }
+}
+.animate-space-particle { animation: space-particle-float 20s linear infinite; will-change: transform, opacity; }
+
+/* Board frame glow pulse */
+@keyframes space-frame-glow {
+  0%, 100% { opacity: 0.75; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.002); }
+}
+.animate-space-frame-glow { animation: space-frame-glow 3s ease-in-out infinite; will-change: opacity; }
+
+/* Central lens flare / star burst pulse */
+@keyframes space-lens-pulse {
+  0%, 100% { opacity: 0.85; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.08); }
+}
+.animate-space-lens-pulse { animation: space-lens-pulse 4s ease-in-out infinite; will-change: opacity, transform; }
+
+/* Comet — fast dramatic streak with long tail */
+@keyframes space-comet {
+  0% { transform: translate(-120%, -30%) scaleX(1); opacity: 0; }
+  3% { opacity: 1; }
+  20% { transform: translate(80%, 40%) scaleX(0.2); opacity: 0.8; }
+  25% { opacity: 0; }
+  100% { transform: translate(150%, 60%) scaleX(0.1); opacity: 0; }
+}
+.animate-space-comet { animation: space-comet 25s ease-in forwards infinite; animation-delay: 5s; will-change: transform, opacity; }
+.animate-space-comet-2 { animation: space-comet 28s ease-in forwards infinite; animation-delay: 18s; will-change: transform, opacity; }
+
+/* --- FUTURISTIC EXTRAS --- */
+
+/* Scan lines — holographic CRT-style */
+@keyframes space-scanlines {
+  0% { background-position: 0 0; }
+  100% { background-position: 0 20px; }
+}
+.animate-space-scanlines { animation: space-scanlines 4s linear infinite; will-change: background-position; }
+
+/* Radar sweep — rotating arc */
+@keyframes space-radar-sweep {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+.animate-space-radar { animation: space-radar-sweep 8s linear infinite; will-change: transform; }
+
+/* Saturn-style ring (flat ellipse, slow rotate) */
+@keyframes space-ring-rotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+.animate-space-ring-tilt { animation: space-ring-rotate 25s linear infinite; will-change: transform; }
+
+/* Energy core — center pulse */
+@keyframes space-energy-core {
+  0%, 100% { opacity: 0.6; transform: scale(1); filter: blur(0); }
+  50% { opacity: 1; transform: scale(1.4); filter: blur(2px); }
+}
+.animate-space-energy-core { animation: space-energy-core 2.5s ease-in-out infinite; will-change: transform, opacity; }
+
+/* Holographic grid fade */
+@keyframes space-grid-pulse {
+  0%, 100% { opacity: 0.12; }
+  50% { opacity: 0.24; }
+}
+.animate-space-grid-pulse { animation: space-grid-pulse 5s ease-in-out infinite; will-change: opacity; }
+
+/* Digital rain — vertical fall */
+@keyframes space-digital-rain {
+  0% { transform: translateY(-100%); opacity: 0; }
+  5% { opacity: 0.4; }
+  95% { opacity: 0.3; }
+  100% { transform: translateY(100vh); opacity: 0; }
+}
+.animate-space-digital-rain { animation: space-digital-rain 6s linear infinite; will-change: transform; }
+
+/* Supernova — single star big flash */
+@keyframes space-supernova {
+  0%, 92%, 100% { opacity: 0.7; transform: scale(1); filter: brightness(1); }
+  94% { opacity: 1; transform: scale(3); filter: brightness(3); }
+  96% { opacity: 0.9; transform: scale(2); filter: brightness(2); }
+  98% { opacity: 0.75; transform: scale(1.2); filter: brightness(1.2); }
+}
+.animate-space-supernova { animation: space-supernova 8s ease-in-out infinite; will-change: transform, opacity; }
+
+/* Floating tech shape — drift + rotate */
+@keyframes space-tech-float {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); opacity: 0.5; }
+  25% { transform: translate(15px, -20px) rotate(90deg); opacity: 0.8; }
+  50% { transform: translate(-10px, -35px) rotate(180deg); opacity: 0.6; }
+  75% { transform: translate(20px, -15px) rotate(270deg); opacity: 0.7; }
+}
+.animate-space-tech-float { animation: space-tech-float 12s ease-in-out infinite; will-change: transform, opacity; }
+.animate-space-tech-float-2 { animation: space-tech-float 14s ease-in-out infinite; animation-delay: -3s; will-change: transform, opacity; }
+.animate-space-tech-float-3 { animation: space-tech-float 10s ease-in-out infinite; animation-delay: -6s; will-change: transform, opacity; }
+
+/* ═══════════════════════════════════
+   ANCIENT THEME (Monopoly)
+   ═══════════════════════════════════ */
+
+/* Sand particle floating — gentle upward drift with slight horizontal sway */
+@keyframes ancient-sand-float {
+  0% { transform: translate(0, 0) scale(1); opacity: 0.3; }
+  25% { transform: translate(8px, -15px) scale(1.1); opacity: 0.5; }
+  50% { transform: translate(-5px, -30px) scale(0.9); opacity: 0.6; }
+  75% { transform: translate(12px, -45px) scale(1.05); opacity: 0.4; }
+  100% { transform: translate(0, -60px) scale(0.8); opacity: 0; }
+}
+.animate-ancient-sand-float {
+  animation: ancient-sand-float 10s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+/* Star twinkle — warm golden pulse */
+@keyframes ancient-star-twinkle {
+  0%, 100% { opacity: 0.4; transform: scale(1); }
+  50% { opacity: 0.9; transform: scale(1.3); }
+}
+.animate-ancient-star-twinkle {
+  animation: ancient-star-twinkle 3s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+.animate-ancient-star-twinkle-delay {
+  animation: ancient-star-twinkle 3s ease-in-out infinite;
+  animation-delay: 1.5s;
+  will-change: transform, opacity;
+}
+
+/* Sun disc pulse — slow golden glow breathing */
+@keyframes ancient-sun-pulse {
+  0%, 100% { opacity: 0.7; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.06); }
+}
+.animate-ancient-sun-pulse {
+  animation: ancient-sun-pulse 5s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+/* Corona slow rotation — conic gradient spins very slowly */
+@keyframes ancient-corona-rotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+.animate-ancient-corona-rotate {
+  animation: ancient-corona-rotate 60s linear infinite;
+  will-change: transform;
+}
+
+/* Desert glow drift — warm light moves subtly */
+@keyframes ancient-glow-drift {
+  0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.7; }
+  33% { transform: translate(1.5%, -0.5%) scale(1.01); opacity: 0.8; }
+  66% { transform: translate(-1%, 1%) scale(0.99); opacity: 0.75; }
+}
+.animate-ancient-glow-drift {
+  animation: ancient-glow-drift 14s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+/* Hieroglyphic pattern slow drift */
+@keyframes ancient-hiero-drift {
+  0% { background-position: 0 0; }
+  100% { background-position: 60px 60px; }
+}
+.animate-ancient-hiero-drift {
+  animation: ancient-hiero-drift 40s linear infinite;
+  will-change: background-position;
+}
+
+/* Sandstorm horizontal wave */
+@keyframes ancient-sandstorm {
+  0% { transform: translateX(-100%); opacity: 0; }
+  10% { opacity: 0.5; }
+  50% { opacity: 0.7; }
+  90% { opacity: 0.5; }
+  100% { transform: translateX(100%); opacity: 0; }
+}
+.animate-ancient-sandstorm {
+  animation: ancient-sandstorm 18s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+/* Golden edge shimmer — light travels along borders */
+@keyframes ancient-edge-shimmer {
+  0%, 100% { opacity: 0.25; }
+  50% { opacity: 0.65; }
+}
+.animate-ancient-edge-shimmer {
+  animation: ancient-edge-shimmer 4s ease-in-out infinite;
+  will-change: opacity;
+}
+
+/* Pharaoh statue subtle breathing — gentle scale pulse */
+@keyframes ancient-statue-breathe {
+  0%, 100% { opacity: 0.85; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.008); }
+}
+.animate-ancient-statue-breathe {
+  animation: ancient-statue-breathe 6s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+/* Pharaoh statue ambient aura — golden glow behind */
+@keyframes ancient-statue-aura {
+  0%, 100% { opacity: 0.5; transform: scale(1); }
+  50% { opacity: 0.9; transform: scale(1.05); }
+}
+.animate-ancient-statue-aura {
+  animation: ancient-statue-aura 5s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+/* Eye of Horus glow — rhythmic bright pulse */
+@keyframes ancient-eye-glow {
+  0%, 100% { opacity: 0.3; transform: scale(1); box-shadow: 0 0 6px rgba(255, 220, 100, 0.3); }
+  40% { opacity: 0.8; transform: scale(1.15); box-shadow: 0 0 14px rgba(255, 220, 100, 0.6), 0 0 28px rgba(212, 175, 85, 0.4); }
+  60% { opacity: 0.9; transform: scale(1.2); box-shadow: 0 0 18px rgba(255, 220, 100, 0.7), 0 0 36px rgba(212, 175, 85, 0.5); }
+  70% { opacity: 0.5; transform: scale(1.05); box-shadow: 0 0 10px rgba(255, 220, 100, 0.4); }
+}
+.animate-ancient-eye-glow {
+  animation: ancient-eye-glow 4s ease-in-out infinite;
+  will-change: transform, opacity, box-shadow;
+}
+
+/* Ancient jail torch flicker — warm orange glow */
+@keyframes ancient-torch-flicker {
+  0%, 100% { opacity: 0.6; transform: scale(1); }
+  15% { opacity: 0.9; transform: scale(1.04); }
+  30% { opacity: 0.5; transform: scale(0.98); }
+  45% { opacity: 0.85; transform: scale(1.02); }
+  60% { opacity: 0.55; transform: scale(0.97); }
+  75% { opacity: 0.8; transform: scale(1.03); }
+  90% { opacity: 0.65; transform: scale(1.01); }
+}
+.animate-ancient-torch-flicker {
+  animation: ancient-torch-flicker 2.5s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+.animate-ancient-torch-flicker-alt {
+  animation: ancient-torch-flicker 2.5s ease-in-out infinite;
+  animation-delay: 1.2s;
+  will-change: transform, opacity;
+}
+
+/* Ancient jail golden glow pulse */
+@keyframes ancient-jail-glow {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 0.7; }
+}
+.animate-ancient-jail-glow {
+  animation: ancient-jail-glow 3s ease-in-out infinite;
+  will-change: opacity;
+}
+
+/* Scarab beetle floating — drift upward with subtle wing-flap wobble */
+@keyframes ancient-scarab-float {
+  0% { transform: translate(0, 0) rotate(0deg) scale(1); opacity: 0; }
+  10% { opacity: 0.7; }
+  25% { transform: translate(12px, -25px) rotate(8deg) scale(1.05); opacity: 0.8; }
+  50% { transform: translate(-8px, -55px) rotate(-5deg) scale(0.95); opacity: 0.7; }
+  75% { transform: translate(15px, -80px) rotate(10deg) scale(1.02); opacity: 0.5; }
+  90% { opacity: 0.2; }
+  100% { transform: translate(5px, -110px) rotate(0deg) scale(0.9); opacity: 0; }
+}
+.animate-ancient-scarab-float {
+  animation: ancient-scarab-float 14s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+.animate-ancient-scarab-float-2 {
+  animation: ancient-scarab-float 16s ease-in-out infinite;
+  animation-delay: -5s;
+  will-change: transform, opacity;
+}
+.animate-ancient-scarab-float-3 {
+  animation: ancient-scarab-float 12s ease-in-out infinite;
+  animation-delay: -9s;
+  will-change: transform, opacity;
+}
+
+/* Ankh symbol gentle pulse + float */
+@keyframes ancient-ankh-glow {
+  0%, 100% { opacity: 0.15; transform: translateY(0) scale(1); filter: drop-shadow(0 0 2px rgba(212,175,85,0.2)); }
+  50% { opacity: 0.45; transform: translateY(-6px) scale(1.08); filter: drop-shadow(0 0 8px rgba(255,220,100,0.5)); }
+}
+.animate-ancient-ankh-glow {
+  animation: ancient-ankh-glow 6s ease-in-out infinite;
+  will-change: transform, opacity, filter;
+}
+.animate-ancient-ankh-glow-alt {
+  animation: ancient-ankh-glow 6s ease-in-out infinite;
+  animation-delay: 3s;
+  will-change: transform, opacity, filter;
+}
+
+/* Crescent moon subtle pulse */
+@keyframes ancient-moon-pulse {
+  0%, 100% { opacity: 0.5; transform: scale(1); filter: brightness(1); }
+  50% { opacity: 0.8; transform: scale(1.04); filter: brightness(1.2); }
+}
+.animate-ancient-moon-pulse {
+  animation: ancient-moon-pulse 5s ease-in-out infinite;
+  will-change: transform, opacity, filter;
+}
+
+/* Ember / firefly drift — slow random wandering near monuments */
+@keyframes ancient-ember-drift {
+  0% { transform: translate(0, 0) scale(1); opacity: 0; }
+  15% { opacity: 0.8; }
+  25% { transform: translate(10px, -8px) scale(1.2); opacity: 0.9; }
+  50% { transform: translate(-6px, -20px) scale(0.8); opacity: 0.6; }
+  75% { transform: translate(14px, -12px) scale(1.1); opacity: 0.85; }
+  85% { opacity: 0.3; }
+  100% { transform: translate(4px, -35px) scale(0.7); opacity: 0; }
+}
+.animate-ancient-ember-drift {
+  animation: ancient-ember-drift 8s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+/* Lotus sway — gentle side-to-side rocking */
+@keyframes ancient-lotus-sway {
+  0%, 100% { transform: rotate(0deg) translateY(0); }
+  25% { transform: rotate(2deg) translateY(-1px); }
+  75% { transform: rotate(-2deg) translateY(-1px); }
+}
+.animate-ancient-lotus-sway {
+  animation: ancient-lotus-sway 5s ease-in-out infinite;
+  will-change: transform;
+}
+.animate-ancient-lotus-sway-alt {
+  animation: ancient-lotus-sway 5s ease-in-out infinite;
+  animation-delay: 2.5s;
+  will-change: transform;
+}
+
+/* Constellation line shimmer */
+@keyframes ancient-constellation-shimmer {
+  0%, 100% { opacity: 0.1; }
+  30% { opacity: 0.35; }
+  60% { opacity: 0.15; }
+  80% { opacity: 0.4; }
+}
+.animate-ancient-constellation-shimmer {
+  animation: ancient-constellation-shimmer 7s ease-in-out infinite;
+  will-change: opacity;
+}
+.animate-ancient-constellation-shimmer-alt {
+  animation: ancient-constellation-shimmer 7s ease-in-out infinite;
+  animation-delay: 3.5s;
+  will-change: opacity;
+}
+
+/* Nile river water shimmer — horizontal ripples */
+@keyframes ancient-nile-shimmer {
+  0% { background-position: 0 0; }
+  100% { background-position: 200px 0; }
+}
+.animate-ancient-nile-shimmer {
+  animation: ancient-nile-shimmer 12s linear infinite;
+  will-change: background-position;
+}
+
+/* Papyrus wisp — floating torn edges */
+@keyframes ancient-papyrus-drift {
+  0% { transform: translate(0, 0) rotate(0deg); opacity: 0; }
+  20% { opacity: 0.3; }
+  50% { transform: translate(-30px, -50px) rotate(15deg); opacity: 0.25; }
+  80% { opacity: 0.1; }
+  100% { transform: translate(-60px, -100px) rotate(30deg); opacity: 0; }
+}
+.animate-ancient-papyrus-drift {
+  animation: ancient-papyrus-drift 20s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+.animate-ancient-papyrus-drift-2 {
+  animation: ancient-papyrus-drift 22s ease-in-out infinite;
+  animation-delay: -8s;
+  will-change: transform, opacity;
+}
+
+/* Distant pyramid haze — slow fade cycle for far background depth */
+@keyframes ancient-haze-breathe {
+  0%, 100% { opacity: 0.15; }
+  50% { opacity: 0.28; }
+}
+.animate-ancient-haze-breathe {
+  animation: ancient-haze-breathe 10s ease-in-out infinite;
+  will-change: opacity;
+}
+
+/* Monopoly center dice only: strip outer glow / halo from 3D faces (inset shading kept) */
+.monopoly-dice-cluster ._space3d ._3dface {
+  box-shadow: inset 0 0 3px rgba(0, 0, 0, 0.22) !important;
+  filter: none !important;
+}
+
+.monopoly-dice-cluster ._space3d.rolling ._3dface {
+  animation: none !important;
+  box-shadow: inset 0 0 3px rgba(0, 0, 0, 0.22) !important;
+}
+

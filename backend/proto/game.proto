@@ -1,0 +1,300 @@
+syntax = "proto3";
+
+package game;
+
+option go_package = "roule/pb";
+
+
+
+message Win {
+    string playerUid = 1;
+    repeated string winnerList = 2;
+}
+
+message Player {
+    string name = 1;
+    string uid = 2;
+    string image = 3;
+    string color = 4;
+    int32 score = 5;
+    optional int32 round = 6;
+    optional int32 money = 7;
+    repeated int32 owns = 8;
+    int32 position = 9;
+    bool isOnline = 10;
+    bool isBankrupt = 11;
+    repeated string votedPlayers = 12;
+    bool isKicked = 13;
+    bool isBot = 14;
+    string token = 15;
+    string dice = 16;
+    string deck = 17;
+}
+
+message Score {
+    string uid = 1;
+    int32 score = 2;
+}
+
+
+message trade {
+    string payer = 1;
+    string receiver = 2;
+    optional int32 payerMoney = 3;
+    optional int32 receiverMoney = 4;
+    repeated int32 payerOwns = 5;
+    repeated int32 receiverOwns = 6;
+    string tradeType = 7;
+    string tradeId = 8;
+    string tradeStatus = 9;
+}
+
+message CardUpdate {
+    int32 position = 1;
+    int32 level = 2;
+}
+
+message moneyUpdate {
+    string playerUid = 1;
+    optional int32 money =2 ;
+    optional int32 isSpecial = 3;
+}
+
+message multiPlayerMoneyUpdate {
+    repeated moneyUpdate moneyUpdates = 1;
+}
+
+message positionStatus {
+    optional int32 position = 1;
+    optional int32 level = 2;
+}
+
+message level {
+    int32 position = 1;
+    string levelType = 2;
+}
+
+//UNO
+
+
+message CardDraw {
+    string playerId = 1;
+    repeated string drawnCards = 2;
+    int32 noOfCards = 3;
+    bool penalty = 4;
+}
+
+
+message Uno {
+    string playerUid = 1;
+    string playedCard = 2;
+    string actionType = 3;
+    optional bool rotationRequired = 4;
+    optional string nextPlayer = 5;
+    optional string currentColor = 6;
+    optional CardDraw cardDraw = 7;
+    optional int32 aggregate = 8;
+    Win unoWin = 9;
+    optional string saidUnoPlayerUid = 10;
+}
+
+message UnoPlayer {
+    string playerId = 1;
+    repeated string hand = 2;
+}
+
+//LUDO
+
+
+message LudoToken {
+    string tokenId = 1;
+    optional int32 position =2;
+}
+
+message LudoPlayer {
+    string playerId = 1;
+    string color =2;
+}
+
+message Ludo {
+    string actionType = 1;
+    LudoToken ludoToken = 2;
+    string currentPlayer = 3;
+    int32 diceValue = 4;
+    repeated string killedTokens = 5;
+    repeated LudoToken multiToken = 6;
+    string currentStage = 7;
+}
+
+message FirstSixState {
+    string playerId = 1;
+    string color = 2;
+    repeated LudoToken tokens = 3;
+}
+
+message DicePair {
+    int32 dice1 = 1;
+    int32 dice2 = 2;
+}
+
+message AuctionStatus {
+    bool isActive = 1;
+    string currentBidPlayer = 2;
+    int32 currentBid = 3;
+    int32 bidPosition = 4;
+}
+
+message jailAggregate {
+    int32 aggregate = 1;
+    string playerUid = 2;
+}
+
+
+message GameInfo {
+    string gameId = 1;
+    string host = 2;
+    repeated Player players = 3;
+    int32 maxPlayers = 4;
+    Player joinedPlayer = 5;
+    string messageType = 6;
+    bool didStart = 7;
+    string gameType = 8;
+    bool shufflePlayers = 11;
+    bool didEnd = 12;
+    optional int32 currentRound = 13;
+    optional int32 totalRounds = 14;
+    optional string currentPlayer = 15;
+    optional bool holidayCash = 16;
+    optional bool mortgage = 17;
+    optional int32 money = 18;
+    string currentStage = 19;
+    repeated trade trades = 20;
+    repeated positionStatus positionStatus = 21;
+    optional int32 handSize = 23;
+    string disconnectedPlayer = 24;
+    optional int32 remainingPlayers = 25;
+    optional string dice = 26;
+    repeated UnoPlayer unoPlayers = 27;
+    string topCard = 29;
+    repeated string drawPile = 30;
+    repeated string skippedPlayers = 31;
+    int32 plusAggregate = 32;
+    optional string currentColor = 33;
+    optional bool clockWise = 34;
+    optional string lastPlayedPlayer = 35;
+    repeated string saidUnoPlayers = 36;
+    optional string lastDrawnPlayer = 37;
+    repeated LudoPlayer ludoPlayers = 38;
+    repeated LudoToken ludoTokens = 39;
+    int32 diceValue = 40;
+    optional int32 sixAggregate = 41;
+    optional int32 turnAggregate = 42;
+    FirstSixState firstSixState = 43;
+    optional int32 rollCount = 44;
+    optional int32 moveCount = 45;
+    string lastMovedPlayer = 46;
+    string monopolyBoardTheme = 47;
+    DicePair dicePair = 48;
+    int32 doubleAggregate = 49;
+    repeated string vacationPlayers =50;
+    optional AuctionStatus auctionStatus = 51;
+    int32 totalCards = 52;
+    int32 vacationPosition = 53;
+    int32 jailPosition = 54;
+    repeated jailAggregate jailAggregate = 55;
+    repeated string jailedPlayers = 56;
+    string reconnectedPlayer = 57;
+    bool didWin = 58;
+    repeated string winnerList = 59;
+    bool showColorGrid = 60;
+    bool isPrivate = 61;
+    bool isBotMode = 66;
+    string theme = 62;
+    optional bool auction = 63;
+    optional bool even_build = 64;
+    repeated trade rejected_trades = 65;
+}
+
+message buy {
+    string playerUid = 1;
+    int32 position = 2;
+    int32 price = 3;
+}
+
+message specialCardResponse {
+    string cardId = 1;
+    string title = 2;
+    int32 position =3;
+}
+
+message moneyChange {
+    string playerUid = 1;
+    int32 money = 2;
+}
+
+message rentDeduction {
+    string ownerUid = 1;
+    string playerUid = 2;
+    int32 rentDeduction = 3;
+}
+
+message bankruptcy {
+    string playerUid = 1;
+    bool isBankrupt = 2;
+    string winner = 3;
+}
+
+message positionUpdate {
+    string playerUid = 1;
+    int32 position = 2;
+    rentDeduction rentDeduction = 3;
+    bool jailTriggered = 4;
+    jailAggregate jailAggregate = 5;
+    moneyChange moneyChange = 6;
+    bool doubleTriggered = 7;
+}
+
+message auction {
+    string playerUid = 1;
+    int32 bid = 2;
+    int32 bidPosition = 3;
+    string winnerId = 4;
+}
+
+message multiLevelUpdate {
+    repeated level levelUpdates = 1;
+    moneyChange moneyChange = 2;
+}
+
+message Monopoly {
+    string boardType = 1;
+    repeated Player players = 2;
+    string currentPlayer = 3;
+    string actionType = 4;
+    buy buy = 5;
+    positionUpdate positionUpdate = 6;
+    trade trade = 7;
+    moneyUpdate moneyUpdate = 8;
+    CardUpdate cardUpdate = 9;
+    DicePair dicePair = 10;
+    string currentStage = 11;
+    level level = 12;
+    auction auction = 13;
+    specialCardResponse specialCardResponse = 14;
+    bankruptcy bankruptcy = 15;
+    string winner = 16;
+    int32 doubleAggegateUpdate = 17;
+    multiPlayerMoneyUpdate multiPlayerMoneyUpdate = 18;
+    multiLevelUpdate multiLevelUpdate = 19;
+    optional int32 vacationCash = 20;
+}
+
+message Customization {
+    string token = 1;
+    string dice = 2;
+    string deck = 3;
+    string theme = 4;
+    string color = 5;
+    string customizationType = 6;
+    string userId = 7;
+}

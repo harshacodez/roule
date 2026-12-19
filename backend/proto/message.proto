@@ -1,0 +1,39 @@
+syntax = "proto3";
+
+package message;
+
+option go_package = "roule/pb";
+
+import "proto/game.proto";
+import "proto/chat.proto";
+
+message Error {
+    string message = 1;
+    string title = 2;
+    optional int32 code = 3;
+}
+
+message VoteUpdate {
+    string kicked = 1;
+    int32 votes = 2;
+    string voter = 3;
+
+}
+
+message Kick {
+    string kicked = 1;
+    VoteUpdate votes = 2;
+}
+
+message Message {
+    oneof payload {
+        chat.Chat chat = 1;
+        game.GameInfo gameInfo = 2;
+        Kick kick = 3;
+        Error error = 4;
+        game.Monopoly monopoly = 5;
+        game.Uno uno = 6;
+        game.Ludo ludo = 7;
+        game.Customization customization = 8;
+    }
+}
